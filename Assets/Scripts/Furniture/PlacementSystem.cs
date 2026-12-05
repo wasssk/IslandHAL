@@ -1,14 +1,16 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
 
 public class PlacementSystem : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Camera targetCamera;
     [SerializeField] private Material ghostMaterial;
+	[SerializeField] private FurnitureEditSystem editSystem;
 
-    [Header("Layers")]
+	[Header("Layers")]
     [SerializeField] private LayerMask surfaceMask;
     [SerializeField] private LayerMask furnitureMask;
 
@@ -16,7 +18,11 @@ public class PlacementSystem : MonoBehaviour
     [SerializeField] private float gridSize = 0.5f;
     [SerializeField] private float rayDistance = 100f;
 
-    private GameObject ghostObject;
+
+	public bool IsPlacing => ghostObject != null;
+
+
+	private GameObject ghostObject;
     private FurnitureData currentData;
     private BoxCollider ghostCollider;
     private Renderer[] ghostRenderers;
@@ -58,7 +64,10 @@ public class PlacementSystem : MonoBehaviour
 
     public void BeginPlacement(FurnitureData data)
     {
-        if (data == null || data.prefab == null)
+		if (editSystem != null && editSystem.IsEditing)
+			return;
+
+		if (data == null || data.prefab == null)
         {
             Debug.LogWarning("Furniture data or prefab is missing.");
             return;
@@ -124,8 +133,12 @@ public class PlacementSystem : MonoBehaviour
         }
 
         if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            if (canPlace)
+		{
+			if (EventSystem.current != null &&
+				EventSystem.current.IsPointerOverGameObject())
+				return;
+
+			if (canPlace)
                 ConfirmPlacement();
         }
     }

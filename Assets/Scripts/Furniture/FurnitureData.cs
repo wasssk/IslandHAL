@@ -9,4 +9,5 @@ public class FurnitureData : ScriptableObject
 {
     public string furnitureName;
     public GameObject prefab;
+	public Sprite icon;
 }
