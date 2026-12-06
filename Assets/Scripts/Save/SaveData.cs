@@ -1,0 +1,30 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+[Serializable]
+public class SaveData
+{
+	public int money;
+
+	public List<FurnitureCountSaveData> inventory =
+		new List<FurnitureCountSaveData>();
+
+	public List<PlacedFurnitureSaveData> placedFurniture =
+		new List<PlacedFurnitureSaveData>();
+}
+
+[Serializable]
+public class FurnitureCountSaveData
+{
+	public string furnitureId;
+	public int amount;
+}
+
+[Serializable]
+public class PlacedFurnitureSaveData
+{
+	public string furnitureId;
+	public Vector3 position;
+	public Quaternion rotation;
+}

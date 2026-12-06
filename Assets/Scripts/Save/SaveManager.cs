@@ -1,0 +1,218 @@
+
+using System.Collections.Generic;
+using System.IO;
+using UnityEngine;
+
+public class SaveManager : MonoBehaviour
+{
+	[Header("References")]
+	[SerializeField] private EconomyManager economyManager;
+	[SerializeField] private InventoryManager inventoryManager;
+
+	[Header("Furniture Database")]
+	[SerializeField]
+	private List<FurnitureData> furnitureDatabase = new();
+
+	private string SavePath =>
+		Path.Combine(Application.persistentDataPath, "saveData.json");
+
+	private void Start()
+	{
+		LoadGame();
+	}
+
+	// -------------------------
+	// Save
+	// -------------------------
+
+	public void SaveGame()
+	{
+		if (economyManager == null || inventoryManager == null)
+		{
+			Debug.LogError("SaveManager references are missing.");
+			return;
+		}
+
+		SaveData saveData = new SaveData();
+
+		// Save money
+		saveData.money = economyManager.CurrentMoney;
+
+		// Save inventory
+		foreach (FurnitureData data in furnitureDatabase)
+		{
+			if (data == null || string.IsNullOrWhiteSpace(data.saveId))
+				continue;
+
+			saveData.inventory.Add(new FurnitureCountSaveData
+			{
+				furnitureId = data.saveId,
+				amount = inventoryManager.GetCount(data)
+			});
+		}
+
+		// Save placed furniture
+		FurnitureItem[] furnitureItems =
+			FindObjectsByType<FurnitureItem>(FindObjectsSortMode.None);
+
+		foreach (FurnitureItem item in furnitureItems)
+		{
+			if (item == null || item.Data == null)
+				continue;
+
+			if (string.IsNullOrWhiteSpace(item.Data.saveId))
+				continue;
+
+			saveData.placedFurniture.Add(
+				new PlacedFurnitureSaveData
+				{
+					furnitureId = item.Data.saveId,
+					position = item.transform.position,
+					rotation = item.transform.rotation
+				}
+			);
+		}
+
+		string json = JsonUtility.ToJson(saveData, true);
+
+		try
+		{
+			File.WriteAllText(SavePath, json);
+			Debug.Log("Game saved: " + SavePath);
+		}
+		catch (System.Exception e)
+		{
+			Debug.LogError("Save failed: " + e.Message);
+		}
+	}
+
+	// -------------------------
+	// Load
+	// -------------------------
+
+	public void LoadGame()
+	{
+		if (economyManager == null || inventoryManager == null)
+		{
+			Debug.LogError("SaveManager references are missing.");
+			return;
+		}
+
+		if (!File.Exists(SavePath))
+		{
+			Debug.Log("Save file not found. Starting new game.");
+			return;
+		}
+
+		try
+		{
+			string json = File.ReadAllText(SavePath);
+			SaveData saveData = JsonUtility.FromJson<SaveData>(json);
+
+			if (saveData == null)
+			{
+				Debug.LogError("Save data is invalid.");
+				return;
+			}
+
+			// Restore money
+			economyManager.SetMoney(saveData.money);
+
+			// Restore inventory
+			foreach (FurnitureData data in furnitureDatabase)
+			{
+				if (data == null)
+					continue;
+
+				FurnitureCountSaveData savedItem =
+					saveData.inventory.Find(
+						x => x.furnitureId == data.saveId
+					);
+
+				int amount = savedItem != null
+					? savedItem.amount
+					: 0;
+
+				inventoryManager.SetCount(data, amount);
+			}
+
+			// Remove currently placed furniture
+			FurnitureItem[] existingFurniture =
+				FindObjectsByType<FurnitureItem>(
+					FindObjectsSortMode.None
+				);
+
+			foreach (FurnitureItem item in existingFurniture)
+			{
+				if (item != null)
+					Destroy(item.gameObject);
+			}
+
+			// Restore placed furniture
+			foreach (PlacedFurnitureSaveData savedFurniture
+					 in saveData.placedFurniture)
+			{
+				FurnitureData data =
+					FindFurnitureData(savedFurniture.furnitureId);
+
+				if (data == null || data.prefab == null)
+				{
+					Debug.LogWarning(
+						"Furniture not found: " +
+						savedFurniture.furnitureId
+					);
+					continue;
+				}
+
+				GameObject obj = Instantiate(
+					data.prefab,
+					savedFurniture.position,
+					savedFurniture.rotation
+				);
+
+				FurnitureItem item =
+					obj.GetComponent<FurnitureItem>();
+
+				if (item == null)
+					item = obj.AddComponent<FurnitureItem>();
+
+				item.Initialize(data);
+
+				SetLayerRecursively(
+					obj,
+					LayerMask.NameToLayer("Furniture")
+				);
+			}
+
+			Debug.Log("Game loaded successfully.");
+		}
+		catch (System.Exception e)
+		{
+			Debug.LogError("Load failed: " + e.Message);
+		}
+	}
+
+	// -------------------------
+	// Utilities
+	// -------------------------
+
+	private FurnitureData FindFurnitureData(string id)
+	{
+		return furnitureDatabase.Find(
+			data => data != null && data.saveId == id
+		);
+	}
+
+	private void SetLayerRecursively(GameObject obj, int layer)
+	{
+		if (layer < 0)
+			return;
+
+		obj.layer = layer;
+
+		foreach (Transform child in obj.transform)
+		{
+			SetLayerRecursively(child.gameObject, layer);
+		}
+	}
+}

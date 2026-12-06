@@ -16,3 +16,4 @@ MonoBehaviour:
   prefab: {fileID: 1398613746975956466, guid: 12b59239ff605334c9026809b39520a3, type: 3}
   icon: {fileID: 0}
   price: 200
+  saveId: bed_single

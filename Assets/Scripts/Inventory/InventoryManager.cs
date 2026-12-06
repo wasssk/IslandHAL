@@ -84,4 +84,13 @@ public class InventoryManager : MonoBehaviour
 		if (notify)
 			OnInventoryChanged?.Invoke();
 	}
+	public void SetCount(FurnitureData furniture, int amount)
+	{
+		if (furniture == null)
+			return;
+
+		inventory[furniture] = Mathf.Max(0, amount);
+
+		OnInventoryChanged?.Invoke();
+	}
 }

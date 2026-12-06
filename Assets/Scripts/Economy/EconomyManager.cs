@@ -46,4 +46,10 @@ public class EconomyManager : MonoBehaviour
 		currentMoney += amount;
 		OnMoneyChanged?.Invoke(currentMoney);
 	}
+
+	public void SetMoney(int amount)
+	{
+		currentMoney = Mathf.Max(0, amount);
+		OnMoneyChanged?.Invoke(currentMoney);
+	}
 }

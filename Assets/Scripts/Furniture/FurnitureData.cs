@@ -15,4 +15,7 @@ public class FurnitureData : ScriptableObject
 	[Header("Shop Settings")]
 	[Min(0)]
 	public int price = 100;
+
+	[Header("Save Settings")]
+	public string saveId;
 }
