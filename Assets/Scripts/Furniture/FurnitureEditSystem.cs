@@ -9,6 +9,7 @@ public class FurnitureEditSystem : MonoBehaviour
 	[SerializeField] private Camera targetCamera;
 	[SerializeField] private Material ghostMaterial;
 	[SerializeField] private PlacementSystem placementSystem;
+	[SerializeField] private InventoryManager inventoryManager;
 
 	[Header("Layers")]
 	[SerializeField] private LayerMask furnitureMask;
@@ -138,6 +139,13 @@ public class FurnitureEditSystem : MonoBehaviour
 
 		if (Keyboard.current.deleteKey.wasPressedThisFrame)
 		{
+			if (inventoryManager != null &&	selectedFurniture.Data != null)
+			{
+				inventoryManager.AddItem(
+					selectedFurniture.Data,
+					1
+				);
+			}
 			Destroy(selectedFurniture.gameObject);
 			ClearEditing();
 			return;

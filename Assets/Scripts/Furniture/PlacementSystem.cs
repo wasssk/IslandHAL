@@ -9,6 +9,7 @@ public class PlacementSystem : MonoBehaviour
     [SerializeField] private Camera targetCamera;
     [SerializeField] private Material ghostMaterial;
 	[SerializeField] private FurnitureEditSystem editSystem;
+	[SerializeField] private InventoryManager inventoryManager;
 
 	[Header("Layers")]
     [SerializeField] private LayerMask surfaceMask;
@@ -59,7 +60,10 @@ public class PlacementSystem : MonoBehaviour
             return;
 
         HandleInput();
-        UpdatePreview();
+
+		if (ghostObject == null)
+			return;
+		UpdatePreview();
     }
 
     public void BeginPlacement(FurnitureData data)
@@ -237,8 +241,21 @@ public class PlacementSystem : MonoBehaviour
     }
 
     private void ConfirmPlacement()
-    {
-        GameObject placedObject = Instantiate(
+	{
+		if (inventoryManager == null)
+		{
+			Debug.LogError("InventoryManager is not assigned.");
+			return;
+		}
+
+		if (!inventoryManager.TryConsume(currentData))
+		{
+			Debug.Log("Not enough furniture in inventory.");
+			CancelPlacement();
+			return;
+		}
+
+		GameObject placedObject = Instantiate(
             currentData.prefab,
             ghostObject.transform.position,
             ghostObject.transform.rotation
@@ -257,8 +274,12 @@ public class PlacementSystem : MonoBehaviour
             LayerMask.NameToLayer("Furniture")
         );
 
-        // Continue placing the same furniture.
-    }
+
+		if (inventoryManager.GetCount(currentData) <= 0)
+		{
+			CancelPlacement();
+		}
+	}
 
     private void SetLayerRecursively(
         GameObject obj,
