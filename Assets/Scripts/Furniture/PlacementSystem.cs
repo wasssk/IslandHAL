@@ -22,6 +22,9 @@ public class PlacementSystem : MonoBehaviour
 
 	public bool IsPlacing => ghostObject != null;
 
+	private int lastPlacementFrame = -1;
+	public bool WasPlacementConfirmedThisFrame =>
+		lastPlacementFrame == Time.frameCount;
 
 	private GameObject ghostObject;
     private FurnitureData currentData;
@@ -261,7 +264,11 @@ public class PlacementSystem : MonoBehaviour
             ghostObject.transform.rotation
         );
 
-        FurnitureItem item =
+		lastPlacementFrame = Time.frameCount;
+
+
+
+		FurnitureItem item =
             placedObject.GetComponent<FurnitureItem>();
 
         if (item == null)

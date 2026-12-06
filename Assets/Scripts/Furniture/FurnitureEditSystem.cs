@@ -52,7 +52,7 @@ public class FurnitureEditSystem : MonoBehaviour
 	private void Update()
 	{
 		if (placementSystem != null &&
-			placementSystem.IsPlacing)
+			(placementSystem.IsPlacing || placementSystem.WasPlacementConfirmedThisFrame))
 			return;
 
 		if (Mouse.current == null ||
