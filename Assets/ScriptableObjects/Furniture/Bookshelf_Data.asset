@@ -15,3 +15,4 @@ MonoBehaviour:
   furnitureName: Bookshelf
   prefab: {fileID: 8226073857366416929, guid: 7d6ee9af5e93634408a1840990b05620, type: 3}
   icon: {fileID: 0}
+  price: 150

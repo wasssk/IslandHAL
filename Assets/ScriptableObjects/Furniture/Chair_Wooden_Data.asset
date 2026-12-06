@@ -15,3 +15,4 @@ MonoBehaviour:
   furnitureName: Chair_Wooden
   prefab: {fileID: 4625495117362929903, guid: 9395f67beb372584da2b8732e4cd131f, type: 3}
   icon: {fileID: 0}
+  price: 50
