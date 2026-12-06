@@ -393,6 +393,7 @@ Transform:
   - {fileID: 4075503}
   - {fileID: 1951799493}
   - {fileID: 933518816}
+  - {fileID: 1203874559}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &896397243
@@ -651,6 +652,7 @@ MonoBehaviour:
   content: {fileID: 566880820}
   furnitureButtonPrefab: {fileID: 4532058573893725447, guid: 4f1a66e91eafb9641a9d9125b0009f10, type: 3}
   placementSystem: {fileID: 1357002724}
+  inventoryManager: {fileID: 1203874560}
   furnitureList:
   - {fileID: 11400000, guid: ab159e008f7e8494a95fc164a7f57f1d, type: 2}
   - {fileID: 11400000, guid: 6dcbef2aacd500248bd3c9c4969b63a7, type: 2}
@@ -658,6 +660,57 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7c589bc13a4513a4e8d9371a9abb4638, type: 2}
   - {fileID: 11400000, guid: a6c6717dd5854e14ca40d3cd0afffec7, type: 2}
   - {fileID: 11400000, guid: 4c0aa66ba01130442a02fc9575b1c929, type: 2}
+--- !u!1 &1203874558
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1203874559}
+  - component: {fileID: 1203874560}
+  m_Layer: 0
+  m_Name: InventoryManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1203874559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203874558}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 665666109}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1203874560
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203874558}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b567deece693b4c42bf2a96d480988af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InventoryManager
+  initialItems:
+  - furniture: {fileID: 11400000, guid: ab159e008f7e8494a95fc164a7f57f1d, type: 2}
+    amount: 1
+  - furniture: {fileID: 11400000, guid: 6dcbef2aacd500248bd3c9c4969b63a7, type: 2}
+    amount: 4
+  - furniture: {fileID: 11400000, guid: 4c0aa66ba01130442a02fc9575b1c929, type: 2}
+    amount: 3
 --- !u!1 &1357002723
 GameObject:
   m_ObjectHideFlags: 0
@@ -689,7 +742,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlacementSystem
   targetCamera: {fileID: 1830002334}
   ghostMaterial: {fileID: 2100000, guid: fece5f31e2357e141a3359294eb7097f, type: 2}
-  editSystem: {fileID: 0}
+  editSystem: {fileID: 1951799492}
+  inventoryManager: {fileID: 1203874560}
   surfaceMask:
     serializedVersion: 2
     m_Bits: 64
@@ -1160,7 +1214,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureEditSystem
   targetCamera: {fileID: 1830002334}
   ghostMaterial: {fileID: 2100000, guid: fece5f31e2357e141a3359294eb7097f, type: 2}
-  placementSystem: {fileID: 0}
+  placementSystem: {fileID: 1357002724}
+  inventoryManager: {fileID: 1203874560}
   furnitureMask:
     serializedVersion: 2
     m_Bits: 128
