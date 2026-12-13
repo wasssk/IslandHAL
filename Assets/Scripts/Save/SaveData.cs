@@ -12,6 +12,9 @@ public class SaveData
 
 	public List<PlacedFurnitureSaveData> placedFurniture =
 		new List<PlacedFurnitureSaveData>();
+
+	public List<MaterialCountSaveData> materials =
+		new List<MaterialCountSaveData>();
 }
 
 [Serializable]

@@ -8,10 +8,13 @@ public class SaveManager : MonoBehaviour
 	[Header("References")]
 	[SerializeField] private EconomyManager economyManager;
 	[SerializeField] private InventoryManager inventoryManager;
+	[SerializeField] private MaterialInventoryManager materialInventoryManager;
 
 	[Header("Furniture Database")]
 	[SerializeField]
 	private List<FurnitureData> furnitureDatabase = new();
+	[SerializeField]
+	private List<MaterialData> materialDatabase = new();
 
 	private string SavePath =>
 		Path.Combine(Application.persistentDataPath, "saveData.json");
@@ -48,6 +51,20 @@ public class SaveManager : MonoBehaviour
 			{
 				furnitureId = data.saveId,
 				amount = inventoryManager.GetCount(data)
+			});
+		}
+		
+		// Save Material
+		foreach (MaterialData data in materialDatabase)
+		{
+			if (data == null ||
+				string.IsNullOrWhiteSpace(data.materialId))
+				continue;
+
+			saveData.materials.Add(new MaterialCountSaveData
+			{
+				materialId = data.materialId,
+				amount = materialInventoryManager.GetCount(data)
 			});
 		}
 
@@ -114,6 +131,11 @@ public class SaveManager : MonoBehaviour
 				Debug.LogError("Save data is invalid.");
 				return;
 			}
+			if (saveData.materials == null)
+			{
+				saveData.materials =
+					new List<MaterialCountSaveData>();
+			}
 
 			// Restore money
 			economyManager.SetMoney(saveData.money);
@@ -135,6 +157,25 @@ public class SaveManager : MonoBehaviour
 
 				inventoryManager.SetCount(data, amount);
 			}
+
+			// Restore material
+			foreach (MaterialData data in materialDatabase)
+			{
+				if (data == null)
+					continue;
+
+				MaterialCountSaveData savedMaterial =
+					saveData.materials.Find(
+						x => x.materialId == data.materialId
+					);
+
+				int amount = savedMaterial != null
+					? savedMaterial.amount
+					: 0;
+
+				materialInventoryManager.SetCount(data, amount);
+			}
+
 
 			// Remove currently placed furniture
 			FurnitureItem[] existingFurniture =
