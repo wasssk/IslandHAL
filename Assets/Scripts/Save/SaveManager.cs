@@ -9,6 +9,7 @@ public class SaveManager : MonoBehaviour
 	[SerializeField] private EconomyManager economyManager;
 	[SerializeField] private InventoryManager inventoryManager;
 	[SerializeField] private MaterialInventoryManager materialInventoryManager;
+	[SerializeField] private FurnitureUpgradeManager furnitureUpgradeManager;
 
 	[Header("Furniture Database")]
 	[SerializeField]
@@ -67,6 +68,10 @@ public class SaveManager : MonoBehaviour
 				amount = materialInventoryManager.GetCount(data)
 			});
 		}
+
+		// Save FurnitureUpgrade
+		saveData.furnitureUpgrades =
+			furnitureUpgradeManager.GetSaveData();
 
 		// Save placed furniture
 		FurnitureItem[] furnitureItems =
@@ -176,6 +181,13 @@ public class SaveManager : MonoBehaviour
 				materialInventoryManager.SetCount(data, amount);
 			}
 
+			// restore furnitureUpgrade
+			if (furnitureUpgradeManager != null)
+			{
+				furnitureUpgradeManager.LoadSaveData(
+					saveData.furnitureUpgrades
+				);
+			}
 
 			// Remove currently placed furniture
 			FurnitureItem[] existingFurniture =

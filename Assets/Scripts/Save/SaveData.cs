@@ -15,6 +15,9 @@ public class SaveData
 
 	public List<MaterialCountSaveData> materials =
 		new List<MaterialCountSaveData>();
+
+	public List<FurnitureUpgradeSaveData> furnitureUpgrades
+= new List<FurnitureUpgradeSaveData>();
 }
 
 [Serializable]
@@ -30,4 +33,12 @@ public class PlacedFurnitureSaveData
 	public string furnitureId;
 	public Vector3 position;
 	public Quaternion rotation;
+}
+
+
+[System.Serializable]
+public class FurnitureUpgradeSaveData
+{
+	public string furnitureId;
+	public int level;
 }

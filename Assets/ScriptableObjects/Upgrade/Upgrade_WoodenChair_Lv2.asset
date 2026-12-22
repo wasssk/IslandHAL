@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6135245b7cb113468d8f0c4d986becd, type: 3}
+  m_Name: Upgrade_WoodenChair_Lv2
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureUpgradeData
+  upgradeName: Wooden Chair Lv2
+  targetFurniture: {fileID: 11400000, guid: 6dcbef2aacd500248bd3c9c4969b63a7, type: 2}
+  fromLevel: 1
+  toLevel: 2
+  moneyCost: 100
+  materialRequirements:
+  - material: {fileID: 11400000, guid: 9ee2d6ca6e059b04da835eef5fdc0fe1, type: 2}
+    amount: 10
+  - material: {fileID: 11400000, guid: cb3cf9c598ed67d41986a72ca4defe2c, type: 2}
+    amount: 2
