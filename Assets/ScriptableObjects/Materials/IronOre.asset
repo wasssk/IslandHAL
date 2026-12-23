@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aecf372cc71c874a9d76d79a7c3fe82, type: 3}
   m_Name: IronOre
   m_EditorClassIdentifier: Assembly-CSharp::MaterialData
-  materialName: IronOre
+  materialName: "\u9244"
   materialId: iron_ore
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: e248822c438ae484eb6c3d6ce60ee0c3, type: 3}
   description: 

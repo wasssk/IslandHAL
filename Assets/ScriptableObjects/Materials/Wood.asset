@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aecf372cc71c874a9d76d79a7c3fe82, type: 3}
   m_Name: Wood
   m_EditorClassIdentifier: Assembly-CSharp::MaterialData
-  materialName: Wood
+  materialName: "\u6728\u6750"
   materialId: wood
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: d1f37c45632727d439fa37e275554efc, type: 3}
   description: 

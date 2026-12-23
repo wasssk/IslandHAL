@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff73e32c53d25644387340f9c38ce543, type: 3}
   m_Name: Table_Small_Data
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureData
-  furnitureName: Table Small
+  furnitureName: "\u30C6\u30FC\u30D6\u30EB(\u5C0F)"
   prefab: {fileID: 7425777927518319408, guid: e9c5061bf7763284fa31a58fab74195f, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: c066f7d3a00f6b943bb461db729033ba, type: 3}
   price: 100
   saveId: table_small

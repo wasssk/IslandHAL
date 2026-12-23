@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5aecf372cc71c874a9d76d79a7c3fe82, type: 3}
   m_Name: PlantFiber
   m_EditorClassIdentifier: Assembly-CSharp::MaterialData
-  materialName: PlantFiber
+  materialName: "\u8349"
   materialId: plant_fiber
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 9b8e32a340e555f4584c9c7250be3f6c, type: 3}
   description: 

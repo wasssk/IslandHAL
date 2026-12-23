@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff73e32c53d25644387340f9c38ce543, type: 3}
   m_Name: Bed_Single_Data
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureData
-  furnitureName: Bed_Single
+  furnitureName: "\u30D9\u30C3\u30C9"
   prefab: {fileID: 1398613746975956466, guid: 12b59239ff605334c9026809b39520a3, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 1517366d4d6addd4fa8034c640b09e7a, type: 3}
   price: 200
   saveId: bed_single

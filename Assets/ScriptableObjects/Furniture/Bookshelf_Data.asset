@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff73e32c53d25644387340f9c38ce543, type: 3}
   m_Name: Bookshelf_Data
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureData
-  furnitureName: Bookshelf
+  furnitureName: "\u672C\u68DA"
   prefab: {fileID: 8226073857366416929, guid: 7d6ee9af5e93634408a1840990b05620, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: f48343f4aab8eaf4ebbb7f63b62c45fb, type: 3}
   price: 150
   saveId: bookshelf

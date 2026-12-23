@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff73e32c53d25644387340f9c38ce543, type: 3}
   m_Name: Plant_Data
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureData
-  furnitureName: Plant
+  furnitureName: "\u690D\u7269"
   prefab: {fileID: 1987304251599766366, guid: fcc8109d4b548294693e35d386bb5813, type: 3}
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: ad1516f25d8f0cd4abcb6e58c68ada50, type: 3}
   price: 30
   saveId: plant
