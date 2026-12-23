@@ -4294,6 +4294,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FurnitureUpgradeManager
   economyManager: {fileID: 239517230}
   materialInventory: {fileID: 311877609}
+  upgradeDatabase:
+  - {fileID: 11400000, guid: 973a8e0310c5b1246aa7e86d08a5da4f, type: 2}
+  - {fileID: 11400000, guid: 983a251766a82ea448c280c6fd7a0e71, type: 2}
+  - {fileID: 11400000, guid: 78d5b3f26aba3f84d95b7bf89d146b1a, type: 2}
   upgradeFurnitureDatabase:
   - {fileID: 11400000, guid: 6dcbef2aacd500248bd3c9c4969b63a7, type: 2}
 --- !u!114 &1868453451
@@ -4314,8 +4318,6 @@ MonoBehaviour:
   upgradePanel: {fileID: 1505435418}
   upgradeContent: {fileID: 621343074}
   upgradeButtonPrefab: {fileID: 3374738884964396550, guid: d89b748391c4539488935d9419a2999e, type: 3}
-  upgradeDataList:
-  - {fileID: 11400000, guid: 983a251766a82ea448c280c6fd7a0e71, type: 2}
 --- !u!1 &1951799491
 GameObject:
   m_ObjectHideFlags: 0

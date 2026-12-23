@@ -237,6 +237,12 @@ public class SaveManager : MonoBehaviour
 				);
 			}
 
+			// 配置後にレベルアップ適用
+			if (furnitureUpgradeManager != null)
+			{
+				furnitureUpgradeManager.ApplyUpgradeVisuals();
+			}
+
 			Debug.Log("Game loaded successfully.");
 		}
 		catch (System.Exception e)

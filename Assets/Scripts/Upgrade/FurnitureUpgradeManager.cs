@@ -8,6 +8,11 @@ public class FurnitureUpgradeManager : MonoBehaviour
 	[SerializeField] private EconomyManager economyManager;
 	[SerializeField] private MaterialInventoryManager materialInventory;
 
+	[Header("Upgrade Database")]
+	[SerializeField] private FurnitureUpgradeData[] upgradeDatabase;
+
+	public FurnitureUpgradeData[] UpgradeDatabase => upgradeDatabase;
+
 	[Header("Save Settings")]
 	[SerializeField] private FurnitureData[] upgradeFurnitureDatabase;
 
@@ -90,6 +95,8 @@ public class FurnitureUpgradeManager : MonoBehaviour
 		furnitureLevels[upgradeData.targetFurniture] =
 			upgradeData.toLevel;
 
+		ApplyUpgradeVisuals();
+
 		Debug.Log(
 			upgradeData.upgradeName +
 			" がレベル " +
@@ -144,4 +151,44 @@ public class FurnitureUpgradeManager : MonoBehaviour
 			}
 		}
 	}
+
+	public void ApplyUpgradeVisuals()
+	{
+		FurnitureItem[] furnitureItems =
+			FindObjectsByType<FurnitureItem>(FindObjectsSortMode.None);
+
+		foreach (FurnitureItem item in furnitureItems)
+		{
+			if (item.Data == null)
+				continue;
+
+			int level = GetLevel(item.Data);
+
+			item.ApplyUpgradeVisual(level);
+		}
+	}
+
+
+	public FurnitureUpgradeData GetNextUpgrade(FurnitureData furniture)
+	{
+		if (furniture == null || upgradeDatabase == null)
+			return null;
+
+		int currentLevel = GetLevel(furniture);
+
+		foreach (FurnitureUpgradeData data in upgradeDatabase)
+		{
+			if (data == null)
+				continue;
+
+			if (data.targetFurniture == furniture &&
+				data.fromLevel == currentLevel)
+			{
+				return data;
+			}
+		}
+
+		return null;
+	}
+
 }

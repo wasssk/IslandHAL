@@ -16,8 +16,6 @@ public class FurnitureUpgradeUI : MonoBehaviour
 	[SerializeField] private Transform upgradeContent;
 	[SerializeField] private GameObject upgradeButtonPrefab;
 
-	[Header("Upgrade Data")]
-	[SerializeField] private List<FurnitureUpgradeData> upgradeDataList = new();
 
 	private readonly List<GameObject> upgradeButtons = new();
 
@@ -40,31 +38,52 @@ public class FurnitureUpgradeUI : MonoBehaviour
 		upgradePanel.SetActive(false);
 	}
 
+
 	public void RefreshUpgradeList()
 	{
+		if (upgradeManager == null ||
+			upgradeManager.UpgradeDatabase == null)
+		{
+			Debug.LogWarning("UpgradeManagerまたはUpgradeDatabaseが設定されていません。");
+			return;
+		}
+
 		foreach (GameObject button in upgradeButtons)
 		{
-			if (button != null)
-				Destroy(button);
+			Destroy(button);
 		}
 
 		upgradeButtons.Clear();
 
-		foreach (FurnitureUpgradeData data in upgradeDataList)
+		HashSet<FurnitureData> registeredFurniture =
+			new HashSet<FurnitureData>();
+
+		foreach (FurnitureUpgradeData data in upgradeManager.UpgradeDatabase)
 		{
-			if (data == null)
+			if (data == null || data.targetFurniture == null)
 				continue;
 
-			GameObject buttonObject = Instantiate(
-				upgradeButtonPrefab,
-				upgradeContent
-			);
+			FurnitureData furniture = data.targetFurniture;
+
+			// 同じ家具は一度だけ表示する
+			if (!registeredFurniture.Add(furniture))
+				continue;
+
+			FurnitureUpgradeData nextUpgrade =
+				upgradeManager.GetNextUpgrade(furniture);
+
+			if (nextUpgrade == null)
+				continue;
+
+			GameObject buttonObject =
+				Instantiate(upgradeButtonPrefab, upgradeContent);
 
 			upgradeButtons.Add(buttonObject);
 
-			SetupUpgradeButton(buttonObject, data);
+			SetupUpgradeButton(buttonObject, nextUpgrade);
 		}
 	}
+
 
 	private void SetupUpgradeButton(
 		GameObject buttonObject,

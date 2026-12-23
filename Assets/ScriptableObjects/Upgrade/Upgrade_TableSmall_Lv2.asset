@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6135245b7cb113468d8f0c4d986becd, type: 3}
+  m_Name: Upgrade_TableSmall_Lv2
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureUpgradeData
+  upgradeName: "\u30C6\u30FC\u30D6\u30EB(\u5C0F) Lv2"
+  targetFurniture: {fileID: 11400000, guid: ab159e008f7e8494a95fc164a7f57f1d, type: 2}
+  fromLevel: 1
+  toLevel: 2
+  moneyCost: 150
+  materialRequirements:
+  - material: {fileID: 11400000, guid: 9ee2d6ca6e059b04da835eef5fdc0fe1, type: 2}
+    amount: 12
