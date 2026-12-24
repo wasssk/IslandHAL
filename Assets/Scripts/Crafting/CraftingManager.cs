@@ -7,6 +7,11 @@ public class CraftingManager : MonoBehaviour
 	[SerializeField] private MaterialInventoryManager materialInventory;
 	[SerializeField] private InventoryManager furnitureInventory;
 
+	[Header("進行度管理")]
+	[SerializeField]
+	private GameProgressManager gameProgressManager;
+
+
 	public bool CanCraft(CraftingRecipe recipe)
 	{
 		if (recipe == null)
@@ -59,6 +64,16 @@ public class CraftingManager : MonoBehaviour
 
 		// 完成した家具をインベントリに追加
 		furnitureInventory.AddItem(recipe.resultFurniture, 1);
+
+		// 充実度を加算
+		if (recipe.resultFurniture != null &&
+			recipe.resultFurniture.progressItemData != null &&
+			gameProgressManager != null)
+		{
+			gameProgressManager.AddProgress(
+				recipe.resultFurniture.progressItemData
+			);
+		}
 
 		Debug.Log(recipe.recipeName + "をクラフトしました！");
 

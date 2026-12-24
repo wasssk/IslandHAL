@@ -18,6 +18,12 @@ public class SaveData
 
 	public List<FurnitureUpgradeSaveData> furnitureUpgrades
 = new List<FurnitureUpgradeSaveData>();
+
+
+	[Header("ゲーム進行")]
+	public int currentProgress;
+	public int currentUnlockIndex;
+
 }
 
 [Serializable]

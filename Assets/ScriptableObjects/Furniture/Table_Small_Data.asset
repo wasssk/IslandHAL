@@ -17,3 +17,4 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: c066f7d3a00f6b943bb461db729033ba, type: 3}
   price: 100
   saveId: table_small
+  progressItemData: {fileID: 11400000, guid: 826414c47df0bb54baf2d298af2fdafb, type: 2}

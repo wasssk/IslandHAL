@@ -18,4 +18,8 @@ public class FurnitureData : ScriptableObject
 
 	[Header("Save Settings")]
 	public string saveId;
+
+	[Header("充実度")]
+	public ProgressItemData progressItemData;
+
 }

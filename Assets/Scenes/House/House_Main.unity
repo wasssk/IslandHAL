@@ -1060,6 +1060,7 @@ MonoBehaviour:
   inventoryManager: {fileID: 1203874560}
   materialInventoryManager: {fileID: 311877609}
   furnitureUpgradeManager: {fileID: 1868453450}
+  gameProgressManager: {fileID: 1793773622}
   furnitureDatabase:
   - {fileID: 11400000, guid: ab159e008f7e8494a95fc164a7f57f1d, type: 2}
   - {fileID: 11400000, guid: 6dcbef2aacd500248bd3c9c4969b63a7, type: 2}
@@ -1735,6 +1736,7 @@ Transform:
   - {fileID: 311877608}
   - {fileID: 1508100378}
   - {fileID: 1868453448}
+  - {fileID: 1793773621}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &759486550
@@ -3479,6 +3481,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CraftingManager
   materialInventory: {fileID: 311877609}
   furnitureInventory: {fileID: 1203874560}
+  gameProgressManager: {fileID: 1793773622}
 --- !u!114 &1508100380
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3685,6 +3688,7 @@ MonoBehaviour:
   moneyText: {fileID: 357025526}
   economyManager: {fileID: 239517230}
   inventoryManager: {fileID: 1203874560}
+  gameProgressManager: {fileID: 1793773622}
   furnitureList:
   - {fileID: 11400000, guid: 4c0aa66ba01130442a02fc9575b1c929, type: 2}
   - {fileID: 11400000, guid: a6c6717dd5854e14ca40d3cd0afffec7, type: 2}
@@ -3995,6 +3999,59 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!1 &1793773620
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1793773621}
+  - component: {fileID: 1793773622}
+  m_Layer: 0
+  m_Name: GameProgressManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1793773621
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793773620}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 665666109}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1793773622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1793773620}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cdd31d60e31a645a63a94ea7d15ba3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameProgressManager
+  progressItemDatabase:
+  - {fileID: 11400000, guid: 15f97fbaf40bf9a4198a6c15aad20b6a, type: 2}
+  - {fileID: 11400000, guid: 826414c47df0bb54baf2d298af2fdafb, type: 2}
+  - {fileID: 11400000, guid: 47f9722b4ec99cf468c6f190ac48917c, type: 2}
+  currentProgress: 0
+  unlockDatabase:
+  - {fileID: 11400000, guid: 423e3067079138f4fb92f08827844620, type: 2}
+  - {fileID: 11400000, guid: c329fc90e434ba743b49f5e1a73688d0, type: 2}
+  currentUnlockIndex: 0
 --- !u!1 &1824055444
 GameObject:
   m_ObjectHideFlags: 0

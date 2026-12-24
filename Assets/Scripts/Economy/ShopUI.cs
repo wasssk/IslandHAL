@@ -22,6 +22,12 @@ public class ShopUI : MonoBehaviour
 	[SerializeField] private EconomyManager economyManager;
 	[SerializeField] private InventoryManager inventoryManager;
 
+
+	[Header("進行度管理")]
+	[SerializeField]
+	private GameProgressManager gameProgressManager;
+
+
 	[Header("Shop Items")]
 	[SerializeField] private List<FurnitureData> furnitureList = new();
 
@@ -122,6 +128,12 @@ public class ShopUI : MonoBehaviour
 		}
 
 		inventoryManager.AddItem(data, 1);
+
+		if (data.progressItemData != null)
+		{
+			gameProgressManager.AddProgress(data.progressItemData);
+		}
+
 
 		Debug.Log(data.furnitureName + " purchased!");
 	}

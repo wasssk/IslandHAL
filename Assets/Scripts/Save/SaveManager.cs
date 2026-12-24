@@ -11,6 +11,11 @@ public class SaveManager : MonoBehaviour
 	[SerializeField] private MaterialInventoryManager materialInventoryManager;
 	[SerializeField] private FurnitureUpgradeManager furnitureUpgradeManager;
 
+	[Header("ゲーム進行")]
+	[SerializeField]
+	private GameProgressManager gameProgressManager;
+
+
 	[Header("Furniture Database")]
 	[SerializeField]
 	private List<FurnitureData> furnitureDatabase = new();
@@ -72,6 +77,15 @@ public class SaveManager : MonoBehaviour
 		// Save FurnitureUpgrade
 		saveData.furnitureUpgrades =
 			furnitureUpgradeManager.GetSaveData();
+
+		// Save Progress
+
+		saveData.currentProgress =
+			gameProgressManager.CurrentProgress;
+
+		saveData.currentUnlockIndex =
+			gameProgressManager.GetCurrentUnlockIndex();
+
 
 		// Save placed furniture
 		FurnitureItem[] furnitureItems =
@@ -188,6 +202,14 @@ public class SaveManager : MonoBehaviour
 					saveData.furnitureUpgrades
 				);
 			}
+
+			// restore progress
+
+			gameProgressManager.LoadProgressData(
+				saveData.currentProgress,
+				saveData.currentUnlockIndex
+			);
+
 
 			// Remove currently placed furniture
 			FurnitureItem[] existingFurniture =
