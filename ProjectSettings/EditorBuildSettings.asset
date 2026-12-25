@@ -6,8 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/House/House_Main.unity
+    path: Assets/Scenes/House_Main.unity
     guid: c057f5d440d9e2c40a54a956e40dfcfb
+  - enabled: 1
+    path: Assets/Scenes/House_SecondFloor.unity
+    guid: b5d364322a255c24b919f70ba0e6fd35
   - enabled: 1
     path: Assets/Scenes/Island_Outdoor.unity
     guid: 49f0f933f3a559e428b79571425302c5

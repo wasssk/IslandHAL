@@ -12,12 +12,24 @@ public class AreaTransition : MonoBehaviour
 	[Header("操作設定")]
 	[SerializeField] private string interactionMessage = "E：移動する";
 
+	[Header("解放条件")]
+	[SerializeField] private string requiredUnlockId;
+
 	private bool playerInRange;
 	private bool isTransitioning;
 
 	private void Update()
 	{
 		if (!playerInRange || isTransitioning)
+			return;
+
+		GameProgressManager progressManager = GameProgressManager.Instance;
+
+		if (progressManager == null)
+			return;
+
+		// 解放されていない場合は移動できない
+		if (!progressManager.IsUnlocked(requiredUnlockId))
 			return;
 
 		if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)

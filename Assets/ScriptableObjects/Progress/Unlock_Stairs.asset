@@ -15,4 +15,4 @@ MonoBehaviour:
   unlockId: stairs
   unlockName: "2\u968E\u3078\u306E\u968E\u6BB5"
   description: 
-  requiredProgress: 100
+  requiredProgress: 20

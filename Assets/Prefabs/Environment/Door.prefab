@@ -160,3 +160,5 @@ MonoBehaviour:
   targetSceneName: 
   targetSpawnPointId: 
   interactionMessage: "E\uFF1A\u79FB\u52D5\u3059\u308B"
+  gameProgressManager: {fileID: 0}
+  requiredUnlockId: door

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class GameProgressManager : MonoBehaviour
 {
+	public static GameProgressManager Instance { get; private set; }
+
 	[Header("充実度データ")]
 	[SerializeField]
 	private ProgressItemData[] progressItemDatabase;
@@ -28,6 +30,21 @@ public class GameProgressManager : MonoBehaviour
 	public int CurrentProgress => currentProgress;
 
 	public event Action<int> OnProgressChanged;
+
+
+
+	private void Awake()
+	{
+		if (Instance != null && Instance != this)
+		{
+			Destroy(gameObject);
+			return;
+		}
+
+		Instance = this;
+		DontDestroyOnLoad(gameObject);
+	}
+
 
 	/// <summary>
 	/// progressIdに対応するアイテムのポイントを加算する
@@ -152,6 +169,31 @@ public class GameProgressManager : MonoBehaviour
 			$" 充実度: {currentProgress}, " +
 			$"次の解放番号: {currentUnlockIndex}"
 		);
+	}
+
+	public bool IsUnlocked(string unlockId)
+	{
+		if (string.IsNullOrEmpty(unlockId))
+			return false;
+
+		if (unlockDatabase == null)
+			return false;
+
+		// currentUnlockIndexより前の項目は解放済み
+		for (int i = 0; i < currentUnlockIndex; i++)
+		{
+			if (i >= unlockDatabase.Length)
+				break;
+
+			ProgressUnlockData unlockData = unlockDatabase[i];
+
+			if (unlockData != null && unlockData.unlockId == unlockId)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 }
