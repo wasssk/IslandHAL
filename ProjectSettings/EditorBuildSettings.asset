@@ -14,4 +14,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Island_Outdoor.unity
     guid: 49f0f933f3a559e428b79571425302c5
+  - enabled: 1
+    path: Assets/Scenes/Island_Area02.unity
+    guid: 4e633c9689f402f49998b331048ed76d
   m_configObjects: {}

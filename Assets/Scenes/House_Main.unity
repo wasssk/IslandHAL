@@ -2441,6 +2441,51 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7c589bc13a4513a4e8d9371a9abb4638, type: 2}
   - {fileID: 11400000, guid: a6c6717dd5854e14ca40d3cd0afffec7, type: 2}
   - {fileID: 11400000, guid: 4c0aa66ba01130442a02fc9575b1c929, type: 2}
+--- !u!1 &956905291
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 956905293}
+  - component: {fileID: 956905292}
+  m_Layer: 0
+  m_Name: SpawnPoint_SecondFloor
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &956905292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956905291}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74bc3200b7971464ea3f13c3397cb1af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSpawnPoint
+  spawnPointId: SecondFloor
+--- !u!4 &956905293
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956905291}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 4.92, y: 2.13, z: 4.84}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1154077589
 GameObject:
   m_ObjectHideFlags: 0
@@ -3913,6 +3958,7 @@ MonoBehaviour:
   unlockDatabase:
   - {fileID: 11400000, guid: 423e3067079138f4fb92f08827844620, type: 2}
   - {fileID: 11400000, guid: c329fc90e434ba743b49f5e1a73688d0, type: 2}
+  - {fileID: 11400000, guid: 0a8f48b2a925cfd4984bd88ac9cef8c6, type: 2}
   currentUnlockIndex: 0
 --- !u!1 &1824055444
 GameObject:
@@ -5213,5 +5259,6 @@ SceneRoots:
   - {fileID: 809731788}
   - {fileID: 2106605132}
   - {fileID: 101545236}
+  - {fileID: 956905293}
   - {fileID: 371264155}
   - {fileID: 2842893708015989742}

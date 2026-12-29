@@ -15,4 +15,4 @@ MonoBehaviour:
   unlockId: door
   unlockName: "\u6249\u306E\u89E3\u653E"
   description: 
-  requiredProgress: 50
+  requiredProgress: 10

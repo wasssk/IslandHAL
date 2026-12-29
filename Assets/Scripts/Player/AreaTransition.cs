@@ -31,6 +31,7 @@ public class AreaTransition : MonoBehaviour
 		// 解放されていない場合は移動できない
 		if (!progressManager.IsUnlocked(requiredUnlockId))
 			return;
+		Debug.Log("check");
 
 		if (Keyboard.current != null && Keyboard.current.eKey.wasPressedThisFrame)
 		{
