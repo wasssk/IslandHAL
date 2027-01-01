@@ -31,6 +31,7 @@ public class SaveManager : MonoBehaviour
 	{
 		LoadGame();
 	}
+
 	private void Awake()
 	{
 		if (Instance != null && Instance != this)

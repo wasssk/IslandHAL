@@ -460,6 +460,9 @@ GameObject:
   m_Component:
   - component: {fileID: 972852002777527064}
   - component: {fileID: 5268510411215724442}
+  - component: {fileID: 8151575423233280509}
+  - component: {fileID: 5826385019989860735}
+  - component: {fileID: 7866752229738814938}
   m_Layer: 0
   m_Name: Bookshelf
   m_TagString: Untagged
@@ -509,6 +512,45 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.25, y: 2, z: 0.4}
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &8151575423233280509
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226073857366416929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 057a313a97feba94084646df3294f575, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StorageContainer
+  storageId: 
+--- !u!114 &5826385019989860735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226073857366416929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c5f633e72df43b49ba4a4d096def757, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInteractable
+  interactionMessage: "E\uFF1A\u8ABF\u3079\u308B"
+  interactionAction: {fileID: 7866752229738814938}
+--- !u!114 &7866752229738814938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8226073857366416929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 111766d87a2b4c449b9e8c80d910cf0c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StorageOpenAction
 --- !u!1 &8278646148021997150
 GameObject:
   m_ObjectHideFlags: 0
