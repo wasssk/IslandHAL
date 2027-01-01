@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 2068202174218346411}
   - component: {fileID: 7473244604920226610}
   - component: {fileID: 773058104997684859}
+  - component: {fileID: 7415170019377730233}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -149,6 +150,22 @@ MonoBehaviour:
   inventoryManager: {fileID: 0}
   gatheringPrompt: {fileID: 0}
   gatherDistance: 2.5
+--- !u!114 &7415170019377730233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7612391364129634776}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f3250ac8be3e1b741a0bfd63138c6d31, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InteractionController
+  interactionRange: 2.5
+  interactableLayer:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!1 &9123945343714359649
 GameObject:
   m_ObjectHideFlags: 0

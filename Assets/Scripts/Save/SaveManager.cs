@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class SaveManager : MonoBehaviour
 {
+	public static SaveManager Instance { get; private set; }
+
 	[Header("References")]
 	[SerializeField] private EconomyManager economyManager;
 	[SerializeField] private InventoryManager inventoryManager;
@@ -28,6 +30,16 @@ public class SaveManager : MonoBehaviour
 	private void Start()
 	{
 		LoadGame();
+	}
+	private void Awake()
+	{
+		if (Instance != null && Instance != this)
+		{
+			Destroy(gameObject);
+			return;
+		}
+
+		Instance = this;
 	}
 
 	// -------------------------
@@ -157,7 +169,7 @@ public class SaveManager : MonoBehaviour
 			}
 
 			// Restore money
-			economyManager.SetMoney(saveData.money);
+			economyManager.SetMoney(300+saveData.money);
 
 			// Restore inventory
 			foreach (FurnitureData data in furnitureDatabase)

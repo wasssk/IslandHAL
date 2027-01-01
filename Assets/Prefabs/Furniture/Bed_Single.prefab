@@ -100,6 +100,8 @@ GameObject:
   m_Component:
   - component: {fileID: 375345387810038994}
   - component: {fileID: 7619169283206115216}
+  - component: {fileID: 125760478263671782}
+  - component: {fileID: 3417180384500067621}
   m_Layer: 0
   m_Name: Bed_Single
   m_TagString: Untagged
@@ -151,6 +153,32 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.8, y: 1.1, z: 3}
   m_Center: {x: 0, y: 0.55, z: 0}
+--- !u!114 &125760478263671782
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398613746975956466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5c5f633e72df43b49ba4a4d096def757, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FurnitureInteractable
+  interactionMessage: "E\uFF1A\u8ABF\u3079\u308B"
+  interactionAction: {fileID: 3417180384500067621}
+--- !u!114 &3417180384500067621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1398613746975956466}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c4a7dcde10f2fa4492c3b992ce034d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BedSaveAction
 --- !u!1 &2189159188852202499
 GameObject:
   m_ObjectHideFlags: 0
