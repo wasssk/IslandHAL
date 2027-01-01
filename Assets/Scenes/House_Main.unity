@@ -3332,6 +3332,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1433934391}
   m_CullTransparentMesh: 1
+--- !u!114 &1445942192 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7473244604920226610, guid: 57567c9390b12ee429f0f3a40449941c, type: 3}
+  m_PrefabInstance: {fileID: 6763652118344100035}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6be32949808353c4998e836b85ae011a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
 --- !u!1 &1458395814
 GameObject:
   m_ObjectHideFlags: 0
@@ -3939,6 +3950,7 @@ MonoBehaviour:
   craftingManager: {fileID: 1508100379}
   materialInventory: {fileID: 311877609}
   furnitureInventory: {fileID: 1203874560}
+  playerController: {fileID: 1445942192}
   craftingPanel: {fileID: 1464857444}
   recipeContent: {fileID: 1670703505}
   recipeButtonPrefab: {fileID: 5993972431398314778, guid: 4f396e0283cda7644b58b00402f42fc3, type: 3}
