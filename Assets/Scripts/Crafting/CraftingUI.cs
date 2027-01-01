@@ -10,6 +10,7 @@ public class CraftingUI : MonoBehaviour
 	[SerializeField] private CraftingManager craftingManager;
 	[SerializeField] private MaterialInventoryManager materialInventory;
 	[SerializeField] private InventoryManager furnitureInventory;
+	[SerializeField] private PlayerController playerController;
 
 	[Header("UI References")]
 	[SerializeField] private GameObject craftingPanel;
@@ -20,6 +21,20 @@ public class CraftingUI : MonoBehaviour
 	[SerializeField] private List<CraftingRecipe> recipes = new List<CraftingRecipe>();
 
 	private readonly List<GameObject> recipeButtons = new List<GameObject>();
+
+	public static CraftingUI Instance { get; private set; }
+
+	private void Awake()
+	{
+		if (Instance != null && Instance != this)
+		{
+			Destroy(gameObject);
+			return;
+		}
+
+		Instance = this;
+	}
+
 
 	private void Start()
 	{
@@ -36,18 +51,27 @@ public class CraftingUI : MonoBehaviour
 		{
 			materialInventory.OnMaterialInventoryChanged -= RefreshRecipeList;
 		}
+		if (Instance == this)
+		{
+			Instance = null;
+		}
 	}
 
 
 	public void OpenCrafting()
 	{
 		craftingPanel.SetActive(true);
+		if (playerController != null)
+			playerController.CanMove = false;
 		RefreshRecipeList();
 	}
 
 	public void CloseCrafting()
 	{
 		craftingPanel.SetActive(false);
+
+		if (playerController != null)
+			playerController.CanMove = true;
 	}
 
 	public void RefreshRecipeList()

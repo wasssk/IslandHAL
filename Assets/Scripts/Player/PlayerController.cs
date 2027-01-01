@@ -9,7 +9,9 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float rotationSpeed = 12f;
     [SerializeField] private float gravity = -20f;
 
-    private CharacterController controller;
+	public bool CanMove { get; set; } = true;
+
+	private CharacterController controller;
     private Vector3 verticalVelocity;
 
     private void Awake()
@@ -18,8 +20,10 @@ public class PlayerController : MonoBehaviour
     }
 
     private void Update()
-    {
-        Move();
+	{
+		if (!CanMove)
+			return;
+		Move();
     }
 
     private void Move()
