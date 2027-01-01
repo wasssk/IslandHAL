@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
+using UnityEngine.Purchasing;
 
 public class SaveManager : MonoBehaviour
 {
@@ -112,15 +113,30 @@ public class SaveManager : MonoBehaviour
 			if (string.IsNullOrWhiteSpace(item.Data.saveId))
 				continue;
 
+			StorageContainer storageContainer =
+				item.GetComponent<StorageContainer>();
+
+			string storageId = storageContainer != null
+				? storageContainer.StorageId : null;
+
 			saveData.placedFurniture.Add(
 				new PlacedFurnitureSaveData
 				{
 					furnitureId = item.Data.saveId,
 					position = item.transform.position,
-					rotation = item.transform.rotation
+					rotation = item.transform.rotation,
+					storageId = storageId
 				}
 			);
 		}
+
+		// Save storage contents
+		if (StorageManager.Instance != null)
+		{
+			saveData.storageContainers =
+				StorageManager.Instance.GetSaveData();
+		}
+
 
 		string json = JsonUtility.ToJson(saveData, true);
 
@@ -167,6 +183,23 @@ public class SaveManager : MonoBehaviour
 			{
 				saveData.materials =
 					new List<MaterialCountSaveData>();
+			}
+			if (saveData.storageContainers == null)
+			{
+				saveData.storageContainers =
+					new List<StorageContainerSaveData>();
+			}
+
+			if (saveData.placedFurniture == null)
+			{
+				saveData.placedFurniture =
+					new List<PlacedFurnitureSaveData>();
+			}
+
+			if (saveData.inventory == null)
+			{
+				saveData.inventory =
+					new List<FurnitureCountSaveData>();
 			}
 
 			// Restore money
@@ -258,6 +291,19 @@ public class SaveManager : MonoBehaviour
 					savedFurniture.rotation
 				);
 
+
+				StorageContainer storageContainer =
+					obj.GetComponent<StorageContainer>();
+
+				if (storageContainer != null &&
+					!string.IsNullOrEmpty(savedFurniture.storageId))
+				{
+					storageContainer.SetStorageId(
+						savedFurniture.storageId
+					);
+				}
+
+
 				FurnitureItem item =
 					obj.GetComponent<FurnitureItem>();
 
@@ -271,6 +317,15 @@ public class SaveManager : MonoBehaviour
 					LayerMask.NameToLayer("Furniture")
 				);
 			}
+
+
+			if (StorageManager.Instance != null)
+			{
+				StorageManager.Instance.LoadSaveData(
+					saveData.storageContainers
+				);
+			}
+
 
 			// 配置後にレベルアップ適用
 			if (furnitureUpgradeManager != null)

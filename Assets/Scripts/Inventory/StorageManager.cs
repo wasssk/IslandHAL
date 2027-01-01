@@ -13,6 +13,20 @@ public class StorageManager : MonoBehaviour
 	[SerializeField]
 	private MaterialInventoryManager materialInventoryManager;
 
+	[Header("Item Database")]
+	[SerializeField]
+	private List<FurnitureData> furnitureDatabase = new();
+
+	[SerializeField]
+	private List<MaterialData> materialDatabase = new();
+
+	public IReadOnlyList<FurnitureData> FurnitureDatabase
+	=> furnitureDatabase;
+
+	public IReadOnlyList<MaterialData> MaterialDatabase
+		=> materialDatabase;
+
+
 	private class StorageInventory
 	{
 		public Dictionary<FurnitureData, int> furniture = new();
@@ -191,4 +205,159 @@ public class StorageManager : MonoBehaviour
 
 		return true;
 	}
+
+	public int GetInventoryFurnitureCount(FurnitureData furniture)
+	{
+		if (inventoryManager == null || furniture == null)
+			return 0;
+
+		return inventoryManager.GetCount(furniture);
+	}
+
+	public int GetInventoryMaterialCount(MaterialData material)
+	{
+		if (materialInventoryManager == null || material == null)
+			return 0;
+
+		return materialInventoryManager.GetCount(material);
+	}
+
+
+	// -------------------------
+	// Save / Load
+	// -------------------------
+
+	public List<StorageContainerSaveData> GetSaveData()
+	{
+		List<StorageContainerSaveData> saveList = new();
+
+		foreach (var pair in storages)
+		{
+			StorageContainerSaveData savedStorage =
+				new StorageContainerSaveData();
+
+			savedStorage.storageId = pair.Key;
+
+			// Save furniture
+			foreach (var furniturePair in pair.Value.furniture)
+			{
+				FurnitureData furniture = furniturePair.Key;
+
+				if (furniture == null ||
+					string.IsNullOrWhiteSpace(furniture.saveId))
+					continue;
+
+				savedStorage.furniture.Add(
+					new FurnitureCountSaveData
+					{
+						furnitureId = furniture.saveId,
+						amount = furniturePair.Value
+					}
+				);
+			}
+
+			// Save materials
+			foreach (var materialPair in pair.Value.materials)
+			{
+				MaterialData material = materialPair.Key;
+
+				if (material == null ||
+					string.IsNullOrWhiteSpace(material.materialId))
+					continue;
+
+				savedStorage.materials.Add(
+					new MaterialCountSaveData
+					{
+						materialId = material.materialId,
+						amount = materialPair.Value
+					}
+				);
+			}
+
+			saveList.Add(savedStorage);
+		}
+
+		return saveList;
+	}
+
+	public void LoadSaveData(
+		List<StorageContainerSaveData> saveList)
+	{
+		storages.Clear();
+
+		if (saveList == null)
+			return;
+
+		foreach (StorageContainerSaveData savedStorage in saveList)
+		{
+			if (savedStorage == null ||
+				string.IsNullOrWhiteSpace(savedStorage.storageId))
+				continue;
+
+			StorageInventory storage = new StorageInventory();
+
+			// Load furniture
+			if (savedStorage.furniture != null)
+			{
+				foreach (FurnitureCountSaveData savedFurniture
+						 in savedStorage.furniture)
+				{
+					if (savedFurniture == null ||
+						string.IsNullOrWhiteSpace(savedFurniture.furnitureId) ||
+						savedFurniture.amount <= 0)
+						continue;
+
+					FurnitureData furniture = furnitureDatabase.Find(
+						data => data != null &&
+								data.saveId == savedFurniture.furnitureId
+					);
+
+					if (furniture == null)
+					{
+						Debug.LogWarning(
+							"Storage furniture not found: " +
+							savedFurniture.furnitureId
+						);
+						continue;
+					}
+
+					storage.furniture[furniture] =
+						savedFurniture.amount;
+				}
+			}
+
+			// Load materials
+			if (savedStorage.materials != null)
+			{
+				foreach (MaterialCountSaveData savedMaterial
+						 in savedStorage.materials)
+				{
+					if (savedMaterial == null ||
+						string.IsNullOrWhiteSpace(savedMaterial.materialId) ||
+						savedMaterial.amount <= 0)
+						continue;
+
+					MaterialData material = materialDatabase.Find(
+						data => data != null &&
+								data.materialId == savedMaterial.materialId
+					);
+
+					if (material == null)
+					{
+						Debug.LogWarning(
+							"Storage material not found: " +
+							savedMaterial.materialId
+						);
+						continue;
+					}
+
+					storage.materials[material] =
+						savedMaterial.amount;
+				}
+			}
+
+			storages[savedStorage.storageId] = storage;
+		}
+	}
+
 }
